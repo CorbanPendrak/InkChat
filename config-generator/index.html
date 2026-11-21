@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InkBlot Configuration Generator</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pruger/tiny-brutalism-css/tiny-brutalism.css">
+    <style>
+        body {
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .config-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 900px) {
+            .config-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-section {
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="color"],
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #000;
+            background: #fff;
+        }
+        
+        .form-group input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        
+        .preview-container {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        
+        .preview-frame {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #000;
+            background: #f0f0f0;
+        }
+        
+        .code-output {
+            margin-top: 20px;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .tab-button {
+            padding: 10px 20px;
+            background: #fff;
+            border: 2px solid #000;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .tab-button.active {
+            background: #000;
+            color: #fff;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .copy-button {
+            margin-top: 10px;
+        }
+        
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .color-preview {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #000;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="text-center">InkBlot Configuration Generator</h1>
+    <p class="text-center">Customize your InkBlot chat widget and generate the code</p>
+
+    <div class="config-layout">
+        <!-- Configuration Form -->
+        <div class="config-form">
+            <div class="box form-section">
+                <h2>Core Settings</h2>
+                
+                <div class="form-group">
+                    <label for="title">Chat Title</label>
+                    <input type="text" id="title" value="InkBlot" placeholder="InkBlot">
+                </div>
+                
+                <div class="form-group">
+                    <label for="inkFile">Ink Story File URL</label>
+                    <input type="text" id="inkFile" value="story.json" placeholder="story.json or story.ink">
+                    <small>Path to your .ink or .json story file</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="autoStart">
+                        Auto-open chat on page load
+                    </label>
+                </div>
+            </div>
+
+            <div class="box form-section">
+                <h2>Animation Settings</h2>
+                
+                <div class="grid-2col">
+                    <div class="form-group">
+                        <label for="thinkingTime">Thinking Time (seconds)</label>
+                        <input type="number" id="thinkingTime" value="1" min="0" max="5" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="charsPerSecond">Typing Speed (chars/sec)</label>
+                        <input type="number" id="charsPerSecond" value="30" min="1" max="200">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="respectReducedMotion" checked>
+                        Respect prefers-reduced-motion
+                    </label>
+                </div>
+            </div>
+
+            <div class="box form-section">
+                <h2>Theme Colors</h2>
+                
+                <div class="form-group">
+                    <label for="primaryColor">Primary Color</label>
+                    <input type="color" id="primaryColor" value="#000000">
+                    <span class="color-preview" id="primaryColorPreview" style="background: #000000;"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="backgroundColor">Background Color</label>
+                    <input type="color" id="backgroundColor" value="#ffffff">
+                    <span class="color-preview" id="backgroundColorPreview" style="background: #ffffff;"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="borderColor">Border Color</label>
+                    <input type="color" id="borderColor" value="#000000">
+                    <span class="color-preview" id="borderColorPreview" style="background: #000000;"></span>
+                </div>
+            </div>
+
+            <div class="box form-section">
+                <h2>Position & Size</h2>
+                
+                <div class="grid-2col">
+                    <div class="form-group">
+                        <label for="buttonSize">Button Size</label>
+                        <input type="text" id="buttonSize" value="75px" placeholder="75px">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="maxWidth">Max Width</label>
+                        <input type="text" id="maxWidth" value="500px" placeholder="500px">
+                    </div>
+                </div>
+                
+                <div class="grid-2col">
+                    <div class="form-group">
+                        <label for="positionBottom">Bottom Position</label>
+                        <input type="text" id="positionBottom" value="16px" placeholder="16px">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="positionRight">Right Position</label>
+                        <input type="text" id="positionRight" value="16px" placeholder="16px">
+                    </div>
+                </div>
+            </div>
+
+            <div class="box form-section">
+                <h2>Advanced Settings</h2>
+                
+                <div class="form-group">
+                    <label for="borderRadius">Border Radius</label>
+                    <input type="text" id="borderRadius" value="8px" placeholder="8px">
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview & Code Output -->
+        <div class="preview-container">
+            <div class="box">
+                <h2>Live Preview</h2>
+                <iframe id="preview" class="preview-frame" src="preview.html"></iframe>
+            </div>
+
+            <div class="box code-output">
+                <h2>Generated Code</h2>
+                
+                <div class="tab-container">
+                    <button class="tab-button active" data-tab="cdn">CDN Script Tag</button>
+                    <button class="tab-button" data-tab="npm">NPM Usage</button>
+                    <button class="tab-button" data-tab="config">Config Object</button>
+                </div>
+                
+                <div id="cdn-tab" class="tab-content active">
+                    <div class="code-block" id="cdnCode"></div>
+                    <button class="button copy-button" data-copy="cdn">Copy Code</button>
+                </div>
+                
+                <div id="npm-tab" class="tab-content">
+                    <div class="code-block" id="npmCode"></div>
+                    <button class="button copy-button" data-copy="npm">Copy Code</button>
+                </div>
+                
+                <div id="config-tab" class="tab-content">
+                    <div class="code-block" id="configCode"></div>
+                    <button class="button copy-button" data-copy="config">Copy Code</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="generator.js"></script>
+</body>
+</html>

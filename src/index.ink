@@ -9,13 +9,13 @@ Welcome to Corban's website!
         Not really.
         As you may have noticed, you have a limited set of options to decide from, which improves the flow of the conversation. It does have some limitations, but it can be used more effectively.
         *** [Wow! You are so amazing!]
-                Thanks
+                Thanks<>
         *** [Wow! Corban is so amazing!]
-                He appreciates the compliment.
+                He appreciates the compliment.<>
         *** [Wow! I really am limited!]
-                Yes, yes you are.
-        --- <> :)
-    ++ {ai} Oh, yeah, I already knew that.
+                Yes, yes you are.<>
+        --- :)
+    ++ {ai} [Oh, yeah, I already knew that]
         Alright. Good for you then. Why should I care?
 + (corban) [Who is Corban?]
     Corban is only the most amazing person ever! He is also who built and wrote me, so I might be only a little bit biased. 

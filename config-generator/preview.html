@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InkBlot Preview</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .demo-content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            max-width: 600px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            margin-top: 0;
+        }
+        
+        .info {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+    </style>
+    <!-- Placeholder for dynamically loaded CSS -->
+    <link id="inkblotCSS" rel="stylesheet" href="">
+</head>
+<body>
+    <div class="demo-content">
+        <h1>InkBlot Preview</h1>
+        <p>This is a preview of your InkBlot chat widget. The chat button should appear in the bottom-right corner of this frame.</p>
+        <p>Click the chat button to see your configuration in action!</p>
+        
+        <div class="info">
+            <strong>Note:</strong> In the actual implementation, you would need to provide a valid Ink story file. This preview uses a demo story.
+        </div>
+    </div>
+
+    <!-- InkJS Library (using CDN for preview) -->
+    <script src="https://cdn.jsdelivr.net/npm/inkjs@2.3.2/dist/ink.min.js"></script>
+    
+    <!-- Preview Script -->
+    <script>
+        // Simple demo story for preview
+        const demoStory = {
+            "inkVersion": 21,
+            "root": [[
+                "^Hello! Welcome to InkBlot.",
+                "\n",
+                ["ev", {"^->": "0.g-0.2.$r1"}, {"temp=": "$r"}, "str", {"->": ".^.s"}, ["s", "Continue", {"->": "$r", "var": true}], null],
+                "^This is a preview of your chat widget.",
+                "\n",
+                ["ev", {"^->": "0.g-1.2.$r1"}, {"temp=": "$r"}, "str", {"->": ".^.s"}, ["s", "Tell me more", {"->": "$r", "var": true}], null],
+                "^You can customize colors, animations, and more!",
+                "\n",
+                ["ev", {"^->": "0.g-2.2.$r1"}, {"temp=": "$r"}, "str", {"->": ".^.s"}, ["s", "That's cool!", {"->": "$r", "var": true}], null],
+                "^Thanks for trying out InkBlot! 🎨",
+                "\n",
+                ["end", null]
+            ], "done", null]
+        };
+
+        let inkblotInstance = null;
+
+        // Listen for configuration updates from parent
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'updateConfig') {
+                initializeInkBlot(event.data.config);
+            }
+        });
+
+        function initializeInkBlot(config) {
+            // Destroy existing instance
+            if (inkblotInstance && inkblotInstance.destroy) {
+                inkblotInstance.destroy();
+            }
+
+            // Remove existing inkblot containers
+            document.querySelectorAll('.inkblot-container').forEach(el => el.remove());
+
+            // Create InkBlot class if not loaded from external source
+            // For preview purposes, we'll embed a simplified version
+            if (typeof InkBlot === 'undefined') {
+                loadInkBlotFromParent(config);
+            } else {
+                createInstance(config);
+            }
+        }
+
+        function loadInkBlotFromParent(config) {
+            // Load the library code dynamically
+            // For now, create a minimal working version
+            
+            const script = document.createElement('script');
+            script.src = '../dist/inkblot.min.js';
+            script.onload = () => {
+                createInstance(config);
+            };
+            script.onerror = () => {
+                // Fallback: show message that library needs to be built
+                console.warn('InkBlot library not yet built. Run npm run build:lib first.');
+                showBuildMessage();
+            };
+            document.head.appendChild(script);
+            
+            // Load CSS
+            const link = document.getElementById('inkblotCSS');
+            link.href = '../dist/inkblot.min.css';
+        }
+
+        function createInstance(config) {
+            if (typeof InkBlot === 'undefined') {
+                showBuildMessage();
+                return;
+            }
+
+            // Use demo story content
+            const fullConfig = {
+                ...config,
+                storyContent: demoStory,
+                inkFile: null, // Override to use embedded story
+            };
+
+            try {
+                inkblotInstance = new InkBlot(fullConfig);
+            } catch (error) {
+                console.error('Error creating InkBlot instance:', error);
+            }
+        }
+
+        function showBuildMessage() {
+            const message = document.createElement('div');
+            message.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: #ff6b6b;
+                color: white;
+                padding: 15px;
+                border-radius: 8px;
+                font-family: Arial, sans-serif;
+                max-width: 300px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            `;
+            message.innerHTML = `
+                <strong>Build Required</strong><br>
+                Run <code style="background: rgba(0,0,0,0.2); padding: 2px 4px; border-radius: 3px;">npm run build:lib</code> to see the preview.
+            `;
+            document.body.appendChild(message);
+        }
+    </script>
+</body>
+</html>

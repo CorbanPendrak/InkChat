@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InkBlot Library Example</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pruger/tiny-brutalism-css/tiny-brutalism.css">
+    
+    <!-- InkBlot CSS -->
+    <link rel="stylesheet" href="../dist/inkblot.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center">InkBlot Library Example</h1>
+        <p class="text-center">This demonstrates the InkBlot library running as a standalone widget</p>
+        
+        <div class="box">
+            <h2>About This Example</h2>
+            <p>
+                The InkBlot chat widget appears in the bottom-right corner of the page.
+                Click it to start a conversation!
+            </p>
+            <p>
+                This example uses the library built from <code>npm run build:lib</code>.
+            </p>
+        </div>
+
+        <div class="box">
+            <h2>Configuration Used</h2>
+            <pre><code>new InkBlot({
+  inkFile: '../src/index.ink',
+  title: 'Chat with InkBlot',
+  autoStart: false,
+  
+  animations: {
+    thinkingTime: 1,
+    charsPerSecond: 30
+  },
+  
+  theme: {
+    primaryColor: '#000000',
+    backgroundColor: '#ffffff',
+    borderColor: '#000000',
+    borderRadius: '8px'
+  },
+  
+  position: {
+    bottom: '16px',
+    right: '16px'
+  },
+  
+  callbacks: {
+    onOpen: () => console.log('Chat opened!'),
+    onClose: () => console.log('Chat closed!'),
+    onChoice: (choice) => console.log('Choice:', choice.text),
+    onComplete: () => console.log('Story complete!')
+  }
+});</code></pre>
+        </div>
+
+        <div class="box">
+            <h2>Try Different Configurations</h2>
+            <p>Open the browser console and try:</p>
+            <ul>
+                <li><code>inkblot.open()</code> - Open the chat programmatically</li>
+                <li><code>inkblot.close()</code> - Close the chat</li>
+                <li><code>inkblot.restart()</code> - Restart the conversation</li>
+                <li><code>inkblot.destroy()</code> - Remove the widget completely</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- InkJS Library -->
+    <script src="../src/ink.js"></script>
+    
+    <!-- InkBlot Library -->
+    <script src="../dist/inkblot.min.js"></script>
+    
+    <!-- Initialize -->
+    <script>
+        // Make inkblot available globally for console testing
+        window.inkblot = new InkBlot({
+            inkFile: '../src/index.ink',
+            title: 'Chat with InkBlot',
+            autoStart: false,
+            
+            animations: {
+                thinkingTime: 1,
+                charsPerSecond: 30
+            },
+            
+            theme: {
+                primaryColor: '#000000',
+                backgroundColor: '#ffffff',
+                borderColor: '#000000',
+                borderRadius: '8px'
+            },
+            
+            position: {
+                bottom: '16px',
+                right: '16px'
+            },
+            
+            callbacks: {
+                onOpen: () => console.log('Chat opened!'),
+                onClose: () => console.log('Chat closed!'),
+                onChoice: (choice) => console.log('Choice:', choice.text),
+                onComplete: () => console.log('Story complete!')
+            }
+        });
+        
+        console.log('InkBlot initialized! Try: inkblot.open(), inkblot.close(), etc.');
+    </script>
+</body>
+</html>
